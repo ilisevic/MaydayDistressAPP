@@ -11,3 +11,15 @@
 /build
 /captures
 .externalNativeBuild
+
+/.idea/
+/app/build/
+/app/release/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+hs_err_pid*.log
+replay_pid*.log

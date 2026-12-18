@@ -66,8 +66,15 @@ public class FlashServiceThread2 extends Service {
         //////
         /// Dodano 30.8.2019
         Intent activityIntent = new Intent(this, MainActivity.class);
-        PendingIntent contentntent = PendingIntent.getActivity(this, 0, activityIntent, 0);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, activityIntent, 0);
+        //PendingIntent contentntent = PendingIntent.getActivity(this, 0, activityIntent, 0);
+        PendingIntent.getActivity(
+                this,
+                0,
+                activityIntent,
+                PendingIntent.FLAG_IMMUTABLE
+        );
+
+        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, activityIntent, PendingIntent.FLAG_IMMUTABLE);
 
         //////
         Notification notification = new NotificationCompat.Builder(getBaseContext(), CHANNEL_2_ID)

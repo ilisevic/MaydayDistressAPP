@@ -6,105 +6,88 @@ import android.app.Service;
 import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.IBinder;
+import android.util.Log;
+
 import androidx.core.app.NotificationCompat;
 
 import io.github.ilisevic.SOSbasic.MainActivity;
-import io.github.ilisevic.SOSbasic.fragment.FragmentSoundService;
 import io.github.ilisevic.SOSbasic.R;
 
 import static io.github.ilisevic.SOSbasic.utils.App.CHANNEL_1_ID;
 
 public class SoundService extends Service {
-    //TODO uraditi da SoundService radi iz Threada
+
+    private static final String TAG = "SoundService";
     private MediaPlayer mediaPlayer;
-    volatile private Thread thread;
 
     @Override
     public IBinder onBind(Intent intent) {
         return null;
     }
 
-
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-//        String input = intent.getStringExtra("inputExtra");
-////        mediaPlayer = MediaPlayer.create(this, R.raw.emergency );
-//        Intent activityIntent = new Intent(this, MainActivity.class);
-//        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, activityIntent, 0);
-//        mediaPlayer = MediaPlayer.create(getBaseContext(), R.raw.sosmorsecode2);
-//        Intent notificationIntent = new Intent(getBaseContext(), FragmentSoundService.class);
-//        //PendingIntent pendingIntent = PendingIntent.getActivity(getBaseContext(), 0, notificationIntent, 0);
-//        mediaPlayer.setLooping(true);
-//        mediaPlayer.start();
-//        Notification notification = new NotificationCompat.Builder(getBaseContext(), CHANNEL_1_ID)
-//                .setContentTitle("SoS Sound Service")
-//                .setContentText(input)
-//                .setSmallIcon(R.drawable.audio)
-//                // .setLargeIcon(BitmapFactory.decodeResource(getResources(),R.drawable.logo_sos))
-//                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-//                .setContentIntent(pendingIntent)
-//                .build();
-//        startForeground(1, notification);
 
+        Intent activityIntent = new Intent(this, MainActivity.class);
 
-        RunnableSound runnableSound = new RunnableSound();
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+                this,
+                0,
+                activityIntent,
+                PendingIntent.FLAG_IMMUTABLE
+        );
 
+        Notification notification =
+                new NotificationCompat.Builder(this, CHANNEL_1_ID)
+                        .setContentTitle("SOS Audio Signal")
+                        .setContentText("Continuously signaling Morse code SOS")
+                        .setSmallIcon(R.drawable.audioservice)
+                        .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                        .setContentIntent(pendingIntent)
+                        .setOngoing(true)
+                        .build();
 
-        thread = new Thread(runnableSound);
-        thread.start();
+        startForeground(1, notification);
 
+        try {
+            if (mediaPlayer == null) {
+                mediaPlayer = MediaPlayer.create(
+                        this,
+                        R.raw.sosmorsecode2
+                );
 
-        return START_STICKY;
+                if (mediaPlayer == null) {
+                    Log.e(TAG, "MediaPlayer initialization failed");
+                    stopSelf();
+                    return START_NOT_STICKY;
+                }
+
+                mediaPlayer.setLooping(true);
+            }
+
+            if (!mediaPlayer.isPlaying()) {
+                mediaPlayer.start();
+            }
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error playing SOS audio", e);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+
+        return START_NOT_STICKY;
     }
 
     @Override
     public void onDestroy() {
-        thread.interrupt();
-        //thread.destroy();
-//        mediaPlayer.stop();
-//        mediaPlayer.release();
-        super.onDestroy();
 
-
-        mediaPlayer.stop();
-
-    }
-
-
-    class RunnableSound implements Runnable {
-
-        @Override
-        public void run() {
-            //    if (flashRunning) return;
-
-
-            //switchFlashligtOn();
-
-            try {
-
-                String input = "";//intent.getStringExtra("inputExtra");
-//        mediaPlayer = MediaPlayer.create(this, R.raw.emergency );
-                Intent activityIntent = new Intent(getApplicationContext(), MainActivity.class);
-                PendingIntent pendingIntent = PendingIntent.getActivity(getApplicationContext(), 0, activityIntent, 0);
-                mediaPlayer = MediaPlayer.create(getBaseContext(), R.raw.sosmorsecode2);
-                Intent notificationIntent = new Intent(getBaseContext(), FragmentSoundService.class);
-                //PendingIntent pendingIntent = PendingIntent.getActivity(getBaseContext(), 0, notificationIntent, 0);
-                mediaPlayer.setLooping(true);
-                mediaPlayer.start();
-                Notification notification = new NotificationCompat.Builder(getBaseContext(), CHANNEL_1_ID)
-                        .setContentTitle("Continuously signaling Morse code SOS AUDIO signal")
-                        .setContentText(input)
-                        .setSmallIcon(R.drawable.audioservice)
-                        // .setLargeIcon(BitmapFactory.decodeResource(getResources(),R.drawable.logo_sos))
-                        .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                        .setContentIntent(pendingIntent)
-                        .build();
-                startForeground(1, notification);
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
+        if (mediaPlayer != null) {
+            mediaPlayer.release();
+            mediaPlayer = null;
         }
+
+        stopForeground(true);
+
+        super.onDestroy();
     }
 }
