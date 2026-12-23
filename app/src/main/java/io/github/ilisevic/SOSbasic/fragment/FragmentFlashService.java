@@ -1,85 +1,57 @@
 package io.github.ilisevic.SOSbasic.fragment;
 
-
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.ToggleButton;
 
 import io.github.ilisevic.SOSbasic.R;
 import io.github.ilisevic.SOSbasic.service.FlashServiceThread2;
 
-
-/**
- * A simple {@link Fragment} subclass.
- */
 public class FragmentFlashService extends Fragment {
-    View view;
-    ImageView imageView;
-    Button btnFlashServiceOn, btnFlashServiceOff;
 
+    private ImageView imageView;
+    private ToggleButton toggleButton;
 
     public FragmentFlashService() {
         // Required empty public constructor
     }
 
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
-        // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment__flash_service, container, false);
+        View view = inflater.inflate(
+                R.layout.fragment__flash_service, container, false);
+
         imageView = view.findViewById(R.id.imageview_flash_service);
-///TODO provjeriti ovo ispod, dodano 30.8.2019.
+        toggleButton = view.findViewById(R.id.btn_flash_toggle_service);
+
+        toggleButton.setChecked(false);
         imageView.setBackgroundResource(R.drawable.sosbeaconw_off);
 
-        ///kraj dodavanja 30.8.2019.
-        btnFlashServiceOn = view.findViewById(R.id.btn_flash_start_service);
-        btnFlashServiceOff = view.findViewById(R.id.btn_flash_stop_service);
+        toggleButton.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            Intent serviceIntent = new Intent(
+                    requireContext(), FlashServiceThread2.class);
 
-
-        btnFlashServiceOn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-//TODO ovo izmjenjeno ispod 6.9.2019
-                //    getActivity().startService(new Intent(getActivity(), FlashService.class));
-
-
-                // FlashServiceThread2.flashRunning= true;
-                getActivity().startService(new Intent(getActivity(), FlashServiceThread2.class));
-                imageView.setBackgroundResource(R.drawable.sosbeaconw);
-
-            }
-        });
-
-        btnFlashServiceOff.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.M)
-            @Override
-            public void onClick(View v) {
-                // FlashServiceThread2.flashRunning= false;
-                //TODO ne radi gašenje servisa iz nekog razloga
-                //  getActivity().stopService(new Intent(getContext(), FlashService.class));
-
-                getActivity().stopService(new Intent(getContext(), FlashServiceThread2.class));
+            if (isChecked) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    requireContext().startService(serviceIntent);
+                    imageView.setBackgroundResource(R.drawable.sosbeaconw);
+                } else {
+                    toggleButton.setChecked(false);
+                }
+            } else {
+                requireContext().stopService(serviceIntent);
                 imageView.setBackgroundResource(R.drawable.sosbeaconw_off);
-
-                // fst2.switchFlashligtOff();
-
-                //  fst2.stopThread();
-
             }
         });
-
 
         return view;
     }
-
-
 }

@@ -21,7 +21,6 @@ import android.widget.TextView;
 
 
 import io.github.ilisevic.SOSbasic.fragment.FragmentSoundService;
-import io.github.ilisevic.SOSbasic.fragment.FragmentFlash;
 import io.github.ilisevic.SOSbasic.fragment.FragmentFlashService;
 import io.github.ilisevic.SOSbasic.fragment.FragmentGPS;
 import io.github.ilisevic.SOSbasic.fragment.FragmentWhistle;
@@ -177,7 +176,6 @@ public class MainActivity extends AppCompatActivity {
         ViewPagerAdapter adapter = new ViewPagerAdapter(getSupportFragmentManager());
         //Dodavanje fragmenta
         adapter.addFragment(new FragmentGPS(), getString(R.string.labelGPSlocation));
-        adapter.addFragment(new FragmentFlash(), "Flash Lamp");
         adapter.addFragment(new FragmentFlashService(), "Flash S.O.S");
         adapter.addFragment(new FragmentWhistle(), "Whistle");
         adapter.addFragment(new FragmentSoundService(), "Audio S.O.S");
