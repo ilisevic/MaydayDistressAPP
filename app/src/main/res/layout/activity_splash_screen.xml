@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#DF2520">
+    android:background="#06162D">
 
     <ImageView
         android:layout_width="match_parent"
@@ -12,14 +12,46 @@
         android:scaleType="fitXY"
         android:contentDescription="@null" />
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="32dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="92dp"
         android:gravity="center"
-        android:text="SOS!\n2023\nBeacon &amp; Locator"
-        android:textColor="#CCCCCC"
-        android:textSize="12sp" />
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/splash_app_title"
+            android:textColor="#FF9800"
+            android:textStyle="bold"
+            android:textSize="21sp"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="@string/splash_heading"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="25sp"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="@string/splash_instruction"
+            android:textColor="#CCD5E4"
+            android:textSize="16sp"
+            android:lineSpacingExtra="3dp" />
+    </LinearLayout>
 
 </FrameLayout>

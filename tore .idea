@@ -1,0 +1,60 @@
+warning: LF will be replaced by CRLF in .gitignore.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in Izmjena_izgleda_donjih_fragmenata.patch.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/build.gradle.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/AndroidManifest.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/java/io/github/ilisevic/SOSbasic/MainActivity.java.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/java/io/github/ilisevic/SOSbasic/service/FlashServiceThread2.java.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/activity_main.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/activity_manual.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/activity_splash_screen.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/fragment__flash_service.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/fragment_audio.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/fragment_flash.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/fragment_gps.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/layout/fragment_whistle.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/values/colors.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in app/src/main/res/values/strings.xml.
+The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in gradlew.
+The file will have its original line endings in your working directory
+ .idea/compiler.xml                                 |   2 [32m+[m[31m-[m
+ .idea/gradle.xml                                   |   7 [32m+[m[31m-[m
+ .idea/misc.xml                                     |   8 [32m+[m[31m-[m
+ .idea/runConfigurations.xml                        |  11 [32m+[m[31m-[m
+ app/build.gradle                                   |   4 [32m+[m[31m-[m
+ app/src/main/AndroidManifest.xml                   |   1 [32m+[m
+ .../io/github/ilisevic/SOSbasic/MainActivity.java  |   7 [32m+[m
+ .../SOSbasic/service/FlashServiceThread2.java      |  63 [32m++++++[m[31m---[m
+ app/src/main/res/drawable/logo_sos_small.png       | Bin [31m9299[m -> [32m31017[m bytes
+ app/src/main/res/drawable/splash3.png              | Bin [31m627214[m -> [32m1016081[m bytes
+ app/src/main/res/layout/activity_main.xml          | 153 [32m++++++++++++++[m[31m-------[m
+ app/src/main/res/layout/activity_manual.xml        | 108 [32m++++++[m[31m---------[m
+ app/src/main/res/layout/activity_splash_screen.xml |  48 [32m+++++[m[31m--[m
+ .../main/res/layout/fragment__flash_service.xml    |  67 [32m+++[m[31m------[m
+ app/src/main/res/layout/fragment_audio.xml         |  74 [32m+++[m[31m-------[m
+ app/src/main/res/layout/fragment_flash.xml         |  42 [32m++[m[31m----[m
+ app/src/main/res/layout/fragment_gps.xml           |  95 [32m+++++[m[31m--------[m
+ app/src/main/res/layout/fragment_whistle.xml       |  62 [32m++[m[31m-------[m
+ app/src/main/res/mipmap-hdpi/logo_sos_small.png    | Bin [31m9299[m -> [32m7714[m bytes
+ app/src/main/res/mipmap-mdpi/logo_sos_small.png    | Bin [31m9299[m -> [32m4202[m bytes
+ app/src/main/res/mipmap-xhdpi/logo_sos_small.png   | Bin [31m9299[m -> [32m11617[m bytes
+ app/src/main/res/mipmap-xxhdpi/logo_sos_small.png  | Bin [31m9299[m -> [32m20821[m bytes
+ app/src/main/res/mipmap-xxxhdpi/logo_sos_small.png | Bin [31m9299[m -> [32m31017[m bytes
+ app/src/main/res/values/colors.xml                 |  15 [32m+[m[31m-[m
+ app/src/main/res/values/strings.xml                |  43 [32m+++++[m[31m-[m
+ 25 files changed, 395 insertions(+), 415 deletions(-)

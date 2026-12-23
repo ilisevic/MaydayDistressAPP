@@ -1,49 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".fragment.FragmentWhistle">
-
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="@drawable/gradientcolor">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Whistle emergency sound"
-
-            android:textStyle="bold"
-            android:layout_alignParentBottom="true" />
-
-        <ImageView
-            android:id="@+id/imageview_whistle"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-
-        <ToggleButton
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/btn_whistler"
-            android:layout_centerVertical="true"
-            android:layout_centerHorizontal="true"
-            android:layout_marginHorizontal="10dp"
-            android:text="START WHISTLE"
-
-            android:layout_centerInParent="true"
-            android:background="@drawable/roundedbutton2" />
-
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true" />
-    </RelativeLayout>
-
-
-</FrameLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:gravity="center" android:padding="24dp" android:background="@drawable/sos_screen_background">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="EMERGENCY WHISTLE"
+        android:textColor="@color/sos_white" android:textSize="22sp" android:textStyle="bold" android:gravity="center" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:text="A sharp repeating sound can help rescuers locate you."
+        android:textColor="@color/sos_muted" android:textSize="14sp" android:gravity="center" />
+    <ImageView android:id="@+id/imageview_whistle" android:layout_width="210dp" android:layout_height="190dp"
+        android:layout_marginTop="24dp" android:layout_marginBottom="24dp" android:scaleType="fitCenter" />
+    <ToggleButton android:id="@+id/btn_whistler" android:layout_width="match_parent" android:layout_height="58dp"
+        android:text="START WHISTLE" android:textOn="STOP WHISTLE" android:textOff="START WHISTLE"
+        android:textColor="@color/sos_navy" android:textStyle="bold" android:background="@drawable/sos_button_background" />
+</LinearLayout>

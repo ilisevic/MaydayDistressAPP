@@ -4,84 +4,131 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/sos_navy"
+    tools:context=".MainActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar"
         android:layout_width="match_parent"
-        android:layout_height="270dp"
-        android:addStatesFromChildren="true"
-        android:background="@drawable/gradientcolor"
+        android:layout_height="260dp"
+        android:background="@drawable/sos_screen_background"
         android:elevation="0dp"
         android:gravity="center">
 
         <RelativeLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp">
 
-            <ImageView
-                android:layout_marginTop="15dp"
-                android:layout_marginBottom="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_centerInParent="true"
-                android:contentDescription="@string/compass_dial"
-                android:src="@drawable/dial" />
+            <TextView
+                android:id="@+id/sos_brand"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentTop="true"
+                android:text="SOSbasic"
+                android:textColor="@color/sos_white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-            <ImageView
-                android:id="@+id/main_image_hands"
-                android:layout_width="20dp"
-                android:layout_height="240dp"
-                android:layout_centerInParent="true"
-                android:contentDescription="@string/compass_hands"
-                android:scaleType="fitXY"
-                android:src="@drawable/hands" />
+            <LinearLayout
+                android:id="@+id/dont_panic_action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="3dp"
+                android:background="@drawable/dont_panic_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/dont_panic">
+
+                <TextView
+                    android:id="@+id/dont_panic_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dont_panic"
+                    android:textColor="@color/sos_navy"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.04"
+                    android:gravity="center"
+                    android:textAlignment="center"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="5dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp" />
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/fab"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/dont_panic"
+                    android:src="@drawable/manual"
+                    app:backgroundTint="@color/sos_orange"
+                    app:tint="@color/sos_navy"
+                    app:fabSize="mini"
+                    app:elevation="2dp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:layout_centerInParent="true">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Compass dial"
+                    android:padding="5dp"
+                    android:src="@drawable/dial"
+                    android:scaleType="fitCenter" />
+                <ImageView
+                    android:id="@+id/main_image_hands"
+                    android:layout_width="20dp"
+                    android:layout_height="190dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Compass needle"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/hands" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/sotw_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="coord: " />
-
-            <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/fab"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_alignParentTop="true"
-
-
-                android:background="@drawable/gradientcolor"
-
-
-                android:backgroundTint="@color/cardview_dark_background"
-                android:src="@drawable/manual"
-
-
-                />
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/sos_card_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="N  •  0°"
+                android:textColor="@color/sos_white"
+                android:textSize="14sp"
+                android:textStyle="bold" />
         </RelativeLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tablayout"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:background="@drawable/roundedbutton2"
-
-        app:tabIndicator="@color/colorTabIndicator"
-
-        app:tabMode="fixed" />
+        android:layout_height="58dp"
+        android:background="@color/sos_surface"
+        app:tabIndicatorColor="@color/sos_orange"
+        app:tabIndicatorHeight="3dp"
+        app:tabMode="scrollable"
+        app:tabGravity="center"
+        app:tabTextColor="@color/sos_muted"
+        app:tabSelectedTextColor="@color/sos_orange" />
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewpager"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-    </androidx.viewpager.widget.ViewPager>
-
-
-
-
-
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 </LinearLayout>

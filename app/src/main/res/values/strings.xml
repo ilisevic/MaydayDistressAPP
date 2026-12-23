@@ -1,5 +1,9 @@
 <resources>
-    <string name="app_name">SOS Beacon and Locator</string>
+    <string name="app_name">SOS Beacon &amp; Locator</string>
+
+    <string name="splash_app_title">SOS Beacon &amp; Locator</string>
+    <string name="splash_heading">Compass Calibration</string>
+    <string name="splash_instruction">Move your phone in a figure-eight motion for more accurate direction readings.</string>
 
 
     <string name="compass_dial" translatable="false">Compass Dial</string>
@@ -112,4 +116,41 @@
     <string name="textIMLocationGPS">I\'m currently on this location:</string>
 
 
+
+    <!-- Offline emergency survival guide -->
+    <string name="guide_title">DON\'T PANIC</string>
+    <string name="guide_subtitle">STOP. STAY CALM. GET FOUND.</string>
+    <string name="guide_intro">If you are lost or in danger, take a moment to think clearly. This guide is available offline. Follow the steps that are safe and possible in your situation.</string>
+    <string name="guide_emergency_warning">IN IMMEDIATE DANGER? Contact local emergency or rescue services as soon as possible. SOS Beacon &amp; Locator does not contact rescuers automatically and is not a replacement for emergency services.</string>
+    <string name="guide_location_title">1. SEND YOUR LOCATION</string>
+    <string name="guide_location_body">• Open GPS LOCATION and wait for a reliable position and accuracy reading.
+• Share your coordinates by SMS, phone call or another available method with someone who can arrange help.
+• Include the time, battery level, number of people with you, injuries and useful landmarks.
+• If your position changes, send an updated location. GPS can work without mobile signal, but sending your position requires a communication connection.
+• Tell your contact to call the local rescue service if they do not hear from you as agreed.</string>
+    <string name="guide_light_title">2. SIGNAL WITH LIGHT</string>
+    <string name="guide_light_body">• Use the international SOS pattern: three short flashes, three long flashes, then three short flashes. Pause and repeat.
+• Use the phone flashlight when it can be seen from a distance. Aim towards an open area or a likely search direction; never shine it into a pilot’s or driver’s eyes.
+• Avoid leaving the light on continuously. Use bursts, then pause to watch for a response.
+• At night, make yourself visible while staying in a safe place. During daylight, use bright clothing or a contrasting object if available.</string>
+    <string name="guide_sound_title">3. SIGNAL WITH SOUND</string>
+    <string name="guide_sound_body">• If you have a whistle, use three distinct blasts, pause, and repeat. Three signals are a widely recognized distress call.
+• If using the app’s SOS sound, play it in short intervals and listen carefully between signals.
+• Sound carries differently depending on wind, vegetation and terrain. A valley, dense forest or strong wind may reduce its range.
+• Save your voice and energy. Do not shout continuously.</string>
+    <string name="guide_battery_title">4. SAVE YOUR BATTERY</string>
+    <string name="guide_battery_body">• Lower screen brightness and shorten screen timeout. Close apps you do not need.
+• Keep the phone warm, dry and protected. Cold weather can reduce battery performance.
+• Use light and sound in intervals instead of continuously. The flashlight and loudspeaker can consume significant power.
+• Get and share your location when needed, then avoid leaving the GPS screen active unnecessarily.
+• Keep mobile service available for calls and messages. Consider airplane mode only if you have already sent essential information and you do not need to receive calls or messages; it may prevent rescuers from reaching you.</string>
+    <string name="guide_safety_title">5. STAY SAFE WHILE WAITING</string>
+    <string name="guide_safety_body">• Stop, assess your surroundings and avoid wandering without a clear, safe reason. If the place is safe, stay near your last shared location.
+• Move only if you face immediate danger, such as rockfall, rising water, fire or exposure, and move only as far as needed to reach safety.
+• Seek shelter from wind, rain, heat and cold. Stay visible without exposing yourself to danger.
+• Listen for rescuers and answer with light, sound or a whistle. Keep your phone accessible.
+• If you are injured, conserve energy and explain your condition and exact location when contacting help.</string>
+    <string name="guide_limits">IMPORTANT: GPS determines your position but does not transmit it by itself. Sharing requires mobile coverage, Wi-Fi or another working communication method. Flashlight and sound signals cannot guarantee that anyone will hear or see you. Signal range depends on terrain, weather and surroundings.</string>
+    <string name="guide_footer">STAY CALM • SHARE YOUR POSITION • SIGNAL • CONSERVE ENERGY</string>
+    <string name="dont_panic">DON\'T\nPANIC</string>
 </resources>

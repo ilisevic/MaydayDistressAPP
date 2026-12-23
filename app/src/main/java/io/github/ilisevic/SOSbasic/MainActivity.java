@@ -19,7 +19,6 @@ import android.view.animation.RotateAnimation;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-//import com.google.firebase.analytics.FirebaseAnalytics;
 
 import io.github.ilisevic.SOSbasic.fragment.FragmentSoundService;
 import io.github.ilisevic.SOSbasic.fragment.FragmentFlash;
@@ -44,14 +43,11 @@ public class MainActivity extends AppCompatActivity {
     private TabLayout tabLayout;
     private AppBarLayout appBarLayout;
     private ViewPager viewPager;
-   // private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        // Obtain the FirebaseAnalytics instance.
-       // mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         tabLayout = findViewById(R.id.tablayout);
         appBarLayout = findViewById(R.id.appbar);
         viewPager = findViewById(R.id.viewpager);
@@ -72,6 +68,13 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(i);
 
 
+            }
+        });
+        View dontPanicAction = findViewById(R.id.dont_panic_action);
+        dontPanicAction.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                fab.performClick();
             }
         });
         SensorManager sensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
@@ -100,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
                     .setPositiveButton("OK", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            // TODO intent koji se pokreće
+                            // TODO intent koji se pokreÄ‡e
                         }
                     })
                     .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
@@ -127,7 +130,7 @@ public class MainActivity extends AppCompatActivity {
                     .setPositiveButton("OK", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            // TODO intent koji se pokreće
+                            // TODO intent koji se pokreÄ‡e
                         }
                     })
                     .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
@@ -151,7 +154,7 @@ public class MainActivity extends AppCompatActivity {
                     .setPositiveButton("OK", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            // TODO intent koji se pokreće
+                            // TODO intent koji se pokreÄ‡e
                         }
                     })
                     .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
@@ -179,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
         adapter.addFragment(new FragmentWhistle(), "Whistle");
         adapter.addFragment(new FragmentSoundService(), "Audio S.O.S");
         // adapter.addFragment(new FragmentHelpManual(), "MANUAL");
-        //podešavanje adaptera
+        //podeÅ¡avanje adaptera
         viewPager.setAdapter(adapter);
         tabLayout.setupWithViewPager(viewPager);
 

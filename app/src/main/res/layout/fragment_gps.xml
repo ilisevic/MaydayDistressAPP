@@ -1,65 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/gradientcolor"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_horizontal"
+    android:padding="22dp" android:background="@drawable/sos_screen_background">
 
-    android:orientation="vertical">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="YOUR LOCATION" android:textColor="@color/sos_white"
+        android:textSize="22sp" android:textStyle="bold" android:gravity="center" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="Find your coordinates and share them with someone you trust."
+        android:textColor="@color/sos_muted" android:textSize="14sp" android:gravity="center" />
 
-    <Button
-        android:id="@+id/btnGetGps"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/roundedbutton2"
-        android:layout_marginHorizontal="10dp"
-        android:text="GET MY GPS LOCATION" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="26dp" android:padding="20dp" android:orientation="vertical"
+        android:background="@drawable/sos_card_background">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="GPS COORDINATES" android:textColor="@color/sos_orange" android:textStyle="bold" android:textSize="12sp" />
+        <TextView android:id="@+id/textView" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:text="Waiting for location…" android:textColor="@color/sos_white" android:textSize="17sp" />
+        <TextView android:id="@+id/tv_info_gps" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Location is shared only when you choose to send it."
+            android:textColor="@color/sos_muted" android:textSize="12sp" />
+    </LinearLayout>
 
-    <Button
-        android:id="@+id/btnSend"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        android:layout_below="@+id/btnGetGps"
-        android:layout_centerHorizontal="true"
-
-        android:layout_centerVertical="true"
-        android:layout_marginTop="30dp"
-        android:layout_marginBottom="10sp"
-        android:layout_marginHorizontal="10dp"
-        android:background="@drawable/roundedbutton2"
-        android:text="SEND MY GPS LOCATION" />
-
-
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_alignParentTop="true"
-
-        android:src="@drawable/gpsw" />
-
-    <TextView
-        android:id="@+id/tv_info_gps"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-
-        android:layout_alignParentBottom="true"
-        android:text="Send GPS coordinates to custom recipient"
-        android:textStyle="bold" />
-
-
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-
-        android:text="Coord: "
-        android:textStyle="bold"
-
-
-        />
-</RelativeLayout>
+    <Button android:id="@+id/btnGetGps" android:layout_width="match_parent" android:layout_height="54dp"
+        android:layout_marginTop="22dp" android:text="GET MY GPS LOCATION"
+        android:textColor="@color/sos_navy" android:textStyle="bold" android:background="@drawable/sos_button_background" />
+    <Button android:id="@+id/btnSend" android:layout_width="match_parent" android:layout_height="54dp"
+        android:layout_marginTop="12dp" android:text="SEND MY GPS LOCATION"
+        android:textColor="@color/sos_white" android:textStyle="bold" android:background="@drawable/sos_button_outline" />
+</LinearLayout>

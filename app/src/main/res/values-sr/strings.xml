@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splash_app_title">SOS Beacon &amp; Locator</string>
+    <string name="splash_heading">Kalibracija kompasa</string>
+    <string name="splash_instruction">Pomjerajte telefon u obliku osmice radi preciznijeg određivanja smjera.</string>
+
+    <!-- Offline emergency survival guide -->
+    <string name="guide_title">NE PANIČI</string>
+    <string name="guide_subtitle">STANI. SMIRI SE. POMOZI DRUGIMA DA TE PRONAĐU.</string>
+    <string name="guide_intro">Ako si se izgubio ili si u opasnosti, zastani i pokušaj jasno procijeniti situaciju. Ovo uputstvo dostupno je i bez interneta. Prati korake koji su bezbjedni i mogući u tvojoj situaciji.</string>
+    <string name="guide_emergency_warning">AKO SI U NEPOSREDNOJ OPASNOSTI: što prije kontaktiraj lokalnu službu hitne pomoći ili spasavanja. SOS Beacon &amp; Locator ne kontaktira spasioce automatski i nije zamjena za hitne službe.</string>
+    <string name="guide_location_title">1. POŠALJI SVOJU LOKACIJU</string>
+    <string name="guide_location_body">• Otvori GPS LOCATION i sačekaj pouzdanu lokaciju i podatak o preciznosti.
+• Pošalji koordinate SMS-om, pozivom ili drugim dostupnim načinom osobi koja može organizovati pomoć.
+• Navedi vrijeme, nivo baterije, broj osoba, povrede i korisne orijentire.
+• Ako promijeniš položaj, pošalji novu lokaciju. GPS može raditi bez mobilnog signala, ali slanje lokacije zahtijeva vezu za komunikaciju.
+• Dogovori se s osobom da pozove lokalnu službu spasavanja ako se ne javiš u dogovoreno vrijeme.</string>
+    <string name="guide_light_title">2. SIGNALIZIRAJ SVJETLOM</string>
+    <string name="guide_light_body">• Koristi međunarodni SOS obrazac: tri kratka bljeska, tri duga, pa tri kratka. Napravi pauzu i ponovi.
+• Koristi lampu telefona kada se svjetlo može vidjeti iz daljine. Usmjeri je prema otvorenom prostoru ili mogućem pravcu potrage; nikada ne usmjeravaj svjetlo u oči pilota ili vozača.
+• Ne ostavljaj lampu stalno uključenu. Signaliziraj u intervalima, pa napravi pauzu i prati da li neko odgovara.
+• Noću pokušaj biti vidljiv, ali ostani na bezbjednom mjestu. Danju koristi jarku odjeću ili predmet koji se razlikuje od okoline, ako ga imaš.</string>
+    <string name="guide_sound_title">3. SIGNALIZIRAJ ZVUKOM</string>
+    <string name="guide_sound_body">• Ako imaš zviždaljku, daj tri jasna zvižduka, napravi pauzu i ponovi. Tri signala su široko prepoznatljiv poziv u pomoć.
+• Ako koristiš SOS zvuk iz aplikacije, puštaj ga u kratkim intervalima i pažljivo osluškuj između signala.
+• Zvuk se različito širi zavisno od vjetra, vegetacije i terena. Dolina, gusta šuma ili jak vjetar mogu smanjiti domet.
+• Čuvaj glas i energiju. Nemoj neprekidno vikati.</string>
+    <string name="guide_battery_title">4. ŠTEDI BATERIJU</string>
+    <string name="guide_battery_body">• Smanji osvjetljenje ekrana i skrati vrijeme do gašenja ekrana. Zatvori aplikacije koje ti nisu potrebne.
+• Čuvaj telefon od hladnoće, vlage i udaraca. Hladnoća može smanjiti učinak baterije.
+• Koristi svjetlo i zvuk u intervalima, a ne neprekidno. Lampa i zvučnik mogu trošiti dosta energije.
+• Odredi i pošalji lokaciju kada je potrebno, a zatim nemoj bez potrebe držati GPS ekran stalno aktivnim.
+• Ostavi mobilnu mrežu dostupnom za pozive i poruke. Režim rada u avionu razmotri samo ako si već poslao važne informacije i ne očekuješ pozive ili poruke; u suprotnom može spriječiti spasioce da te kontaktiraju.</string>
+    <string name="guide_safety_title">5. OSTANI BEZBJEDAN DOK ČEKAŠ</string>
+    <string name="guide_safety_body">• Zastani, procijeni okolinu i ne lutaj bez jasnog i bezbjednog razloga. Ako je mjesto bezbjedno, ostani blizu posljednje poslane lokacije.
+• Pomjeri se samo ako si u neposrednoj opasnosti, na primjer od odrona, nadolazeće vode, požara ili vremenskih uslova. Pomjeri se samo koliko je potrebno da stigneš na sigurno.
+• Potraži zaklon od vjetra, kiše, vrućine i hladnoće. Budi vidljiv, ali se ne izlaži opasnosti.
+• Osluškuj spasioce i odgovori svjetlom, zvukom ili zviždaljkom. Drži telefon pri ruci.
+• Ako si povrijeđen, čuvaj energiju i prilikom poziva pomoći objasni svoje stanje i tačnu lokaciju.</string>
+    <string name="guide_limits">VAŽNO: GPS određuje tvoju lokaciju, ali je sam ne šalje. Za slanje je potrebna mobilna mreža, Wi-Fi ili drugi način komunikacije. Svjetlosni i zvučni signali ne garantuju da će te neko vidjeti ili čuti. Domet zavisi od terena, vremena i okoline.</string>
+    <string name="guide_footer">SMIRI SE • POŠALJI LOKACIJU • SIGNALIZIRAJ • ČUVAJ ENERGIJU</string>
+    <string name="dont_panic">НЕ\nПАНИЧИ</string>
+</resources>

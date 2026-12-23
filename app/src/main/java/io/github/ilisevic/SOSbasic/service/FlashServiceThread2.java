@@ -56,13 +56,7 @@ public class FlashServiceThread2 extends Service {
         }
 
 
-        RunnableFlash runnableFlash = new RunnableFlash();
-
-
-        thread = new Thread(runnableFlash);
-        thread.start();
-
-
+        // Start the foreground notification before the worker thread.
         //////
         /// Dodano 30.8.2019
         Intent activityIntent = new Intent(this, MainActivity.class);
@@ -94,18 +88,46 @@ public class FlashServiceThread2 extends Service {
         // notificationManager.notify(2, notification);
         startForeground(2, notification);
 
+        flashRunning = true;
+        thread = new Thread(new RunnableFlash(), "SOS-Flash-Thread");
+        thread.start();
+
         return START_NOT_STICKY;
     }
 
 
+    /** Called when the user removes the app task from Recent Apps. */
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        stopFlash();
+        stopSelf();
+        super.onTaskRemoved(rootIntent);
+    }
+
+    private void stopFlash() {
+        flashRunning = false;
+
+        Thread worker = thread;
+        if (worker != null) {
+            worker.interrupt();
+        }
+
+        // Turn the torch off immediately; do not rely on the worker reaching
+        // the end of its blink loop.
+        try {
+            if (mCameraManager != null && mCameraId != null
+                    && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                mCameraManager.setTorchMode(mCameraId, false);
+            }
+        } catch (CameraAccessException | RuntimeException e) {
+            Log.e("FlashService", "Unable to turn off torch while stopping", e);
+        }
+    }
+
     @Override
     public void onDestroy() {
-//ovo ubija samo prvi thread, ostali prolaze mimo ovoga
-        flashRunning = false;
-        thread.interrupt();
+        stopFlash();
         super.onDestroy();
-
-
     }
 
 
@@ -128,17 +150,21 @@ public class FlashServiceThread2 extends Service {
                 try {
                     Thread.sleep(blinkDelay);
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
+                    // A stop request interrupts sleep. Exit the loop immediately.
+                    Thread.currentThread().interrupt();
+                    flashRunning = false;
+                    break;
+                }
+                if (!flashRunning) {
+                    break;
                 }
                 if (blinkString.charAt(i) == '1') {
 
                     try {
 
 
-                        String cameraId = mCameraManager.getCameraIdList()[0];
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            // if(!flashRunning) return;
-                            mCameraManager.setTorchMode(cameraId, true);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && flashRunning) {
+                            mCameraManager.setTorchMode(mCameraId, true);
                         }
 
                     } catch (Exception e) {
@@ -148,9 +174,8 @@ public class FlashServiceThread2 extends Service {
                     }
                 } else {
                     try {
-                        String cameraId = mCameraManager.getCameraIdList()[0];
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            mCameraManager.setTorchMode(cameraId, false);
+                            mCameraManager.setTorchMode(mCameraId, false);
                         }
                     } catch (Exception e) {
                         Toast.makeText(getApplicationContext(), e.getMessage(), Toast.LENGTH_LONG).show();
@@ -168,7 +193,7 @@ public class FlashServiceThread2 extends Service {
         try {
             String cameraId = mCameraManager.getCameraIdList()[0];
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                mCameraManager.setTorchMode(cameraId, false);
+                mCameraManager.setTorchMode(mCameraId, false);
             }
         } catch (Exception e) {
             Toast.makeText(getApplicationContext(), e.getMessage(), Toast.LENGTH_LONG).show();

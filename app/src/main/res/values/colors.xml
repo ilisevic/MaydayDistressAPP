@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#03A9F4</color>
-    <color name="colorPrimaryDark">#0288D1</color>
-    <color name="colorAccent">#FF4081</color>
-    <color name="colorTabIndicator">#161515</color>
+    <color name="colorPrimary">#102A43</color>
+    <color name="colorPrimaryDark">#091C2C</color>
+    <color name="colorAccent">#FF9F43</color>
+    <color name="colorTabIndicator">#FF9F43</color>
+    <color name="sos_navy">#0B1F33</color>
+    <color name="sos_navy_light">#173B5A</color>
+    <color name="sos_surface">#142D45</color>
+    <color name="sos_orange">#FF9F43</color>
+    <color name="sos_white">#F7FAFC</color>
+    <color name="sos_muted">#B8C7D6</color>
+    <color name="sos_red">#E85D5D</color>
 </resources>
